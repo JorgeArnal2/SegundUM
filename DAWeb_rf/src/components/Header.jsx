@@ -9,7 +9,12 @@ import Offcanvas from "react-bootstrap/Offcanvas";
 const Header = () => {
   return (
     <>
-      <Navbar key="md" expand="md" className="bg-body-tertiary mb-3">
+      <Navbar
+        key="md"
+        expand="md"
+        className="bg-primary mb-3"
+        data-bs-theme="dark"
+      >
         <Container fluid>
           <Navbar.Brand href="#">SegundUM</Navbar.Brand>
           <Navbar.Toggle aria-controls={`offcanvasNavbar-expand-md`} />
