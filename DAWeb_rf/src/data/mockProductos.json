@@ -1,0 +1,134 @@
+{
+  "_embedded": {
+    "productoDtoList": [
+      {
+        "id": "2eac6251-b080-4f77-a04b-614c3ed54ef6",
+        "titulo": "Cell",
+        "descripcion": "Celular en buen estado",
+        "precio": 8.0,
+        "estado": "PARA_PIEZAS_O_REPARAR",
+        "fechaPublicacion": "2026-09-13T16:25:06.202Z",
+        "visualizaciones": 9,
+        "envioDisponible": false,
+        "vendido": true,
+        "categoria": { "id": "cat-001", "nombre": "Miscelánea" },
+        "vendedor": {
+          "id": "999b5bf0-1bd1-4078-9a50-ebe12603f753",
+          "nombre": "Jorge",
+          "apellidos": "Campos",
+          "email": "jorge.arnaldosc@umurcia.test"
+        },
+        "recogida": { "descripcion": "no sé", "longitud": 0.0, "latitud": 0.0 },
+        "_links": {
+          "self": {
+            "href": "http://productos:8081/productos/2eac6251-b080-4f77-a04b-614c3ed54ef6"
+          }
+        }
+      },
+      {
+        "id": "64c9e623-b5c9-4a9f-97e0-5143de9594da",
+        "titulo": "Cartera",
+        "descripcion": "Está guapa",
+        "precio": 10.0,
+        "estado": "ACEPTABLE",
+        "fechaPublicacion": "2026-09-12T13:19:30.391Z",
+        "visualizaciones": 16,
+        "envioDisponible": true,
+        "vendido": true,
+        "categoria": { "id": "cat-hogar", "nombre": "Hogar" },
+        "vendedor": {
+          "id": "22ccf173-3b1f-40df-abe2-dc1c99ee2b9d",
+          "nombre": "Demo",
+          "apellidos": "Segundum",
+          "email": "demo@segundum.test"
+        },
+        "recogida": {
+          "descripcion": "Ambrosio",
+          "longitud": 0.0,
+          "latitud": 0.0
+        },
+        "_links": {
+          "self": {
+            "href": "http://productos:8081/productos/64c9e623-b5c9-4a9f-97e0-5143de9594da"
+          }
+        }
+      },
+      {
+        "id": "aa7305d9-d3f1-4ee0-aaeb-c5c036aa2c83",
+        "titulo": "Portatil Lenovo ThinkPad",
+        "descripcion": "VENDIDO. Portatil de segunda mano, 16GB RAM y SSD 512GB, perfecto para trabajo y estudio. VENDIDO",
+        "precio": 254.99,
+        "estado": "COMO_NUEVO",
+        "fechaPublicacion": "2026-08-12T16:47:19.236Z",
+        "visualizaciones": 10,
+        "envioDisponible": true,
+        "vendido": true,
+        "categoria": { "id": "cat-informatica", "nombre": "Informática" },
+        "vendedor": {
+          "id": "22ccf173-3b1f-40df-abe2-dc1c99ee2b9d",
+          "nombre": "Demo",
+          "apellidos": "Segundum",
+          "email": "demo@segundum.test"
+        },
+        "recogida": null,
+        "_links": {
+          "self": {
+            "href": "http://productos:8081/productos/aa7305d9-d3f1-4ee0-aaeb-c5c036aa2c83"
+          }
+        }
+      },
+      {
+        "id": "ad22ec8c-a195-4576-af46-fa5f6b834631",
+        "titulo": "Movil Xiaomi Redmi Note 12",
+        "descripcion": "Ahora es menos caro Movil desbloqueado, 128GB, bateria en buen estado. Se envia con funda.",
+        "precio": 149.45,
+        "estado": "BUEN_ESTADO",
+        "fechaPublicacion": "2026-08-12T16:47:19.343Z",
+        "visualizaciones": 7,
+        "envioDisponible": true,
+        "vendido": false,
+        "categoria": { "id": "cat-moviles", "nombre": "Móviles" },
+        "vendedor": {
+          "id": "22ccf173-3b1f-40df-abe2-dc1c99ee2b9d",
+          "nombre": "Demo",
+          "apellidos": "Segundum",
+          "email": "demo@segundum.test"
+        },
+        "recogida": null,
+        "_links": {
+          "self": {
+            "href": "http://productos:8081/productos/ad22ec8c-a195-4576-af46-fa5f6b834631"
+          }
+        }
+      },
+      {
+        "id": "d91cb427-34f0-49fb-be50-715ca2546ce3",
+        "titulo": "Bicicleta de montana",
+        "descripcion": "Bicicleta MTB talla M, revisada y lista para usar. Ideal para rutas.",
+        "precio": 180.0,
+        "estado": "BUEN_ESTADO",
+        "fechaPublicacion": "2026-08-12T16:47:19.315Z",
+        "visualizaciones": 1,
+        "envioDisponible": false,
+        "vendido": false,
+        "categoria": { "id": "cat-ciclismo", "nombre": "Ciclismo" },
+        "vendedor": {
+          "id": "22ccf173-3b1f-40df-abe2-dc1c99ee2b9d",
+          "nombre": "Demo",
+          "apellidos": "Segundum",
+          "email": "demo@segundum.test"
+        },
+        "recogida": null,
+        "_links": {
+          "self": {
+            "href": "http://productos:8081/productos/d91cb427-34f0-49fb-be50-715ca2546ce3"
+          }
+        }
+      }
+    ]
+  },
+  "_links": {
+    "self": { "href": "http://productos:8081/productos?page=0&size=8" }
+  },
+  "page": { "size": 8, "totalElements": 5, "totalPages": 1, "number": 0 }
+}

@@ -1,21 +1,32 @@
 import Pagination from "react-bootstrap/Pagination";
 
-let active = 2;
-let items = [];
-for (let number = 1; number <= 10; number++) {
-  items.push(
-    <Pagination.Item key={number} active={number === active}>
-      {number}
-    </Pagination.Item>,
-  );
-}
+const PaginationBasic = ({ currentPage = 1, totalPages = 5, onPageChange }) => {
+  const items = [];
 
-const PaginationBasic = () => {
+  for (let number = 1; number <= totalPages; number++) {
+    items.push(
+      <Pagination.Item
+        key={number}
+        active={number === currentPage}
+        onClick={() => onPageChange && onPageChange(number)}
+      >
+        {number}
+      </Pagination.Item>,
+    );
+  }
+
   return (
-    <div>
-      <Pagination>{items}</Pagination>
-      <br />
-    </div>
+    <Pagination className="justify-content-center my-4">
+      <Pagination.Prev
+        disabled={currentPage === 1}
+        onClick={() => onPageChange && onPageChange(currentPage - 1)}
+      />
+      {items}
+      <Pagination.Next
+        disabled={currentPage === totalPages}
+        onClick={() => onPageChange && onPageChange(currentPage + 1)}
+      />
+    </Pagination>
   );
 };
 
