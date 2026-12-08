@@ -1,27 +1,70 @@
-import Button from "react-bootstrap/Button";
-import Card from "react-bootstrap/Card";
+import { Card, Badge } from "react-bootstrap";
+import { ESTADOS_PRODUCTO } from "../utils/estados";
+import { Link } from "react-router-dom";
 
-function ProductCard() {
+const ProductCard = ({ producto }) => {
+  const estadoInfo = ESTADOS_PRODUCTO[producto.estado] || {
+    texto: producto.estado,
+    bg: "secondary",
+  };
+
+  const precioFormateado = producto.precio.toLocaleString("es-ES", {
+    style: "currency",
+    currency: "EUR",
+  });
+
+  const fechaFormateada = new Date(
+    producto.fechaPublicacion,
+  ).toLocaleDateString("es-ES", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  });
+
   return (
-    <Card style={{ width: "18rem" }}>
-      <Card.Body>
-        <Card.Title>Card Title</Card.Title>
-        <Card.Text>
-          Some quick example text to build on the card title and make up the
-          bulk of the card's content.
-        </Card.Text>
-        <div className="d-flex justify-content-between align-items-center mb-3">
-          <strong className="fw-bold">149,45 €</strong>
-          <Button variant="primary">Go somewhere</Button>
-        </div>
-        {/* Pie de la tarjeta con categoría, vendedor y fecha */}
-        <div className="text-muted" style={{ fontSize: "0.85rem" }}>
-          <p className="mb-1">Móviles · Demo Segundum</p>
-          <p className="mb-0">12 ago 2026</p>
-        </div>
+    <Card className="h-100 shadow-sm">
+      <Card.Body className="d-flex flex-column">
+        <Link
+          to={`/productos/${producto.id}`}
+          className="text-decoration-none text-dark flex-grow-1 d-flex flex-column"
+        >
+          <div className="d-flex justify-content-between align-items-start mb-2">
+            <Card.Title className="mb-0">{producto.titulo}</Card.Title>
+            <Badge bg={estadoInfo.bg} className="ms-2">
+              {estadoInfo.texto}
+            </Badge>
+          </div>
+
+          <Card.Text className="text-muted small flex-grow-1">
+            {producto.descripcion}
+          </Card.Text>
+
+          <h4 className="fw-bold mb-3">{precioFormateado}</h4>
+
+          <div className="mb-3">
+            {producto.vendido && (
+              <Badge bg="danger" className="me-1">
+                Vendido
+              </Badge>
+            )}
+            {producto.envioDisponible && (
+              <Badge bg="success" className="me-1">
+                Envío disponible
+              </Badge>
+            )}
+          </div>
+
+          <div className="text-muted" style={{ fontSize: "0.85rem" }}>
+            <p className="mb-1">
+              {producto.categoria?.nombre} · {producto.vendedor?.nombre}{" "}
+              {producto.vendedor?.apellidos}
+            </p>
+            <p className="mb-0">{fechaFormateada}</p>
+          </div>
+        </Link>
       </Card.Body>
     </Card>
   );
-}
+};
 
 export default ProductCard;

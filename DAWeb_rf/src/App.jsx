@@ -1,28 +1,30 @@
-import { useState } from "react";
-import "./App.css";
-import Header from "./components/Header.jsx";
-import ProductCard from "./components/ProductCard.jsx";
-import PaginationBasic from "./components/PaginationBasic.jsx";
-import FilterForm from "./components/FilterForm.jsx";
-import ProductGrid from "./components/ProductGrid.jsx";
-import mockProductos from "./data/mockProductos.json";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import Header from "./components/Header";
+import HomePage from "./pages/HomePage";
+import ProductDetailPage from "./pages/ProductDetailPage";
+import LoginPage from "./pages/LoginPage";
+import ProductFormPage from "./pages/ProductFormPage";
+import MyProductsPage from "./pages/MyProductsPage";
+import AdminPage from "./pages/AdminPage";
+import NotFoundPage from "./pages/NotFoundPage";
+import { AuthProvider } from "./context/AuthContext";
 
 function App() {
-  const [count, setCount] = useState(0);
-  const [paginaActual, setPaginaActual] = useState(1);
-
-  // Exactamente la misma extracción que harás luego tras el fetch
-  const productos = mockProductos._embedded?.productoDtoList || [];
-  const totalPages = mockProductos.page?.totalPages || 1;
-  const currentPage = (mockProductos.page?.number || 0) + 1; // Spring empieza en 0, UI en 1
-
   return (
-    <>
-      <Header />
-      <FilterForm />
-      <ProductGrid productos={productos} />
-      <PaginationBasic currentPage={currentPage} totalPages={totalPages} />
-    </>
+    <AuthProvider>
+      <BrowserRouter>
+        <Header />
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/productos/:id" element={<ProductDetailPage />} />
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/publicar" element={<ProductFormPage />} />
+          <Route path="/mis-productos" element={<MyProductsPage />} />
+          <Route path="/admin" element={<AdminPage />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Routes>
+      </BrowserRouter>
+    </AuthProvider>
   );
 }
 

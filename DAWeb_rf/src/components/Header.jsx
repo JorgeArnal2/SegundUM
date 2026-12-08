@@ -5,61 +5,84 @@ import Nav from "react-bootstrap/Nav";
 import Navbar from "react-bootstrap/Navbar";
 import NavDropdown from "react-bootstrap/NavDropdown";
 import Offcanvas from "react-bootstrap/Offcanvas";
+import { Link, useNavigate } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
 
 const Header = () => {
+  const { user, isAuthenticated, isAdmin, logout } = useAuth();
+  const navigate = useNavigate();
+
+  const handleLogout = async () => {
+    await logout();
+    navigate("/", { replace: true });
+  };
+
   return (
-    <>
-      <Navbar
-        key="md"
-        expand="md"
-        className="bg-primary mb-3"
-        data-bs-theme="dark"
-      >
-        <Container fluid>
-          <Navbar.Brand href="#">SegundUM</Navbar.Brand>
-          <Navbar.Toggle aria-controls={`offcanvasNavbar-expand-md`} />
-          <Navbar.Offcanvas
-            id={`offcanvasNavbar-expand-md`}
-            aria-labelledby={`offcanvasNavbarLabel-expand-md`}
-            placement="end"
-          >
-            <Offcanvas.Header closeButton>
-              <Offcanvas.Title id={`offcanvasNavbarLabel-expand-md`}>
-                SegundUM
-              </Offcanvas.Title>
-            </Offcanvas.Header>
-            <Offcanvas.Body>
-              <Nav className="justify-content-end flex-grow-1 pe-3">
-                <Nav.Link href="#action1">Home</Nav.Link>
-                <Nav.Link href="#action2">Link</Nav.Link>
-                <NavDropdown
-                  title="Dropdown"
-                  id={`offcanvasNavbarDropdown-expand-md`}
-                >
-                  <NavDropdown.Item href="#action3">Action</NavDropdown.Item>
-                  <NavDropdown.Item href="#action4">
-                    Another action
-                  </NavDropdown.Item>
-                  <NavDropdown.Divider />
-                  <NavDropdown.Item href="#action5">
-                    Something else here
-                  </NavDropdown.Item>
-                </NavDropdown>
-              </Nav>
-              <Form className="d-flex">
-                <Form.Control
-                  type="search"
-                  placeholder="Search"
-                  className="me-2"
-                  aria-label="Search"
-                />
-                <Button variant="outline-success">Search</Button>
-              </Form>
-            </Offcanvas.Body>
-          </Navbar.Offcanvas>
-        </Container>
-      </Navbar>
-    </>
+    <Navbar
+      key="md"
+      expand="md"
+      className="bg-primary mb-3"
+      data-bs-theme="dark"
+    >
+      <Container fluid>
+        <Navbar.Brand as={Link} to={isAdmin ? "/admin" : "/"}>
+          SegundUM
+        </Navbar.Brand>
+        {isAuthenticated ? (
+          <>
+            <Navbar.Text className="me-2">
+              Bienvenido, {user.nombreCompleto}
+            </Navbar.Text>
+            <Button variant="outline-light" onClick={handleLogout}>
+              Cerrar sesión
+            </Button>
+          </>
+        ) : (
+          <Button variant="outline-light" as={Link} to="/login">
+            Login
+          </Button>
+        )}
+        <Navbar.Toggle aria-controls={`offcanvasNavbar-expand-md`} />
+        <Navbar.Offcanvas
+          id={`offcanvasNavbar-expand-md`}
+          aria-labelledby={`offcanvasNavbarLabel-expand-md`}
+          placement="end"
+        >
+          <Offcanvas.Header closeButton>
+            <Offcanvas.Title id={`offcanvasNavbarLabel-expand-md`}>
+              SegundUM
+            </Offcanvas.Title>
+          </Offcanvas.Header>
+
+          <Offcanvas.Body>
+            <Nav className="justify-content-end flex-grow-1 pe-3">
+              {!isAdmin && (
+                <Nav.Link as={Link} to="/">
+                  Inicio
+                </Nav.Link>
+              )}
+
+              {isAuthenticated && !isAdmin && (
+                <>
+                  <Nav.Link as={Link} to="/publicar">
+                    Publicar
+                  </Nav.Link>
+                  <Nav.Link as={Link} to="/mis-productos">
+                    Mis productos
+                  </Nav.Link>
+                </>
+              )}
+
+              {isAuthenticated && isAdmin && (
+                <Nav.Link as={Link} to="/admin">
+                  Panel de gestión
+                </Nav.Link>
+              )}
+            </Nav>
+          </Offcanvas.Body>
+        </Navbar.Offcanvas>
+      </Container>
+    </Navbar>
   );
 };
 
