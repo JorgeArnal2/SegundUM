@@ -8,6 +8,7 @@ import MyProductsPage from "./pages/MyProductsPage";
 import AdminPage from "./pages/AdminPage";
 import NotFoundPage from "./pages/NotFoundPage";
 import { AuthProvider } from "./context/AuthContext";
+import ProtectedRoute from "./components/ProtectedRoute";
 
 function App() {
   return (
@@ -18,10 +19,33 @@ function App() {
           <Route path="/" element={<HomePage />} />
           <Route path="/productos/:id" element={<ProductDetailPage />} />
           <Route path="/login" element={<LoginPage />} />
-          <Route path="/publicar" element={<ProductFormPage />} />
-          <Route path="/mis-productos" element={<MyProductsPage />} />
-          <Route path="/admin" element={<AdminPage />} />
           <Route path="*" element={<NotFoundPage />} />
+
+          <Route
+            path="/publicar"
+            element={
+              <ProtectedRoute rol="USUARIO">
+                <ProductFormPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/mis-productos"
+            element={
+              <ProtectedRoute rol="USUARIO">
+                <MyProductsPage />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/admin"
+            element={
+              <ProtectedRoute rol="ADMINISTRADOR">
+                <AdminPage />
+              </ProtectedRoute>
+            }
+          />
         </Routes>
       </BrowserRouter>
     </AuthProvider>

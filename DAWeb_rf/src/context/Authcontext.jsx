@@ -5,7 +5,7 @@ const AuthContext = createContext(null);
 const STORAGE_KEY = "segundum_auth";
 
 export const AuthProvider = ({ children }) => {
-  // Recupera la sesión si el usuario recarga la página (F5)
+  // Recupera la sesión si se recarga la página (F5)
   const [session, setSession] = useState(() => {
     const saved = localStorage.getItem(STORAGE_KEY);
     return saved ? JSON.parse(saved) : null;
@@ -24,55 +24,44 @@ export const AuthProvider = ({ children }) => {
 
     const data = await response.json();
 
-    // Normalizamos roles por si el backend devuelve un array o un texto suelto
-    const roles = Array.isArray(data.roles)
-      ? data.roles
-      : data.roles
-        ? [data.roles]
-        : data.rol
-          ? [data.rol]
-          : [];
-
     const newSession = {
       token: data.token,
       user: {
         id: data.id,
-        email: data.email || email,
-        nombre: data.nombre || "",
-        roles,
+        email: email,
+        nombreCompleto: data.nombreCompleto,
+        roles: data.roles,
       },
     };
 
     setSession(newSession);
     localStorage.setItem(STORAGE_KEY, JSON.stringify(newSession));
-    return newSession.user; // Devolvemos el usuario para redirigir sin bugs
+    return newSession.user;
   };
 
   const logout = async () => {
-    try {
+    if (session) {
       await fetch("/auth/logout", {
         method: "POST",
-        headers: session?.token
-          ? { Authorization: `Bearer ${session.token}` }
-          : {},
+        headers: { Authorization: `Bearer ${session.token}` },
       });
-    } finally {
-      setSession(null);
-      localStorage.removeItem(STORAGE_KEY);
     }
+    setSession(null);
+    localStorage.removeItem(STORAGE_KEY);
   };
 
-  const isAdmin = (session?.user?.roles ?? []).some((r) => {
-    const rol = r.toUpperCase();
-    return rol === "ADMIN" || rol === "ADMINISTRADOR";
-  });
+  const isAdmin = session
+    ? session.user.roles.some(
+        (r) => r.toUpperCase() === "ADMINISTRADOR"
+      )
+    : false;
 
   return (
     <AuthContext.Provider
       value={{
-        user: session?.user ?? null,
-        token: session?.token ?? null,
-        isAuthenticated: Boolean(session?.token),
+        user: session ? session.user : null,
+        token: session ? session.token : null,
+        isAuthenticated: session !== null,
         isAdmin,
         login,
         logout,

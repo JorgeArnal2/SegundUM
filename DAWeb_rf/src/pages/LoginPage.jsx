@@ -21,7 +21,7 @@ const LoginPage = () => {
       const loggedUser = await auth.login(email, password);
       const esAdmin = (loggedUser.roles ?? []).some((r) => {
         const rol = r.toUpperCase();
-        return rol === "ADMINISTRADOR" || rol === "ADMIN";
+        return rol === "ADMINISTRADOR";
       });
 
       navigate(esAdmin ? "/admin" : "/", { replace: true });

@@ -31,7 +31,7 @@ const Header = () => {
         {isAuthenticated ? (
           <>
             <Navbar.Text className="me-2">
-              Bienvenido, {user.nombreCompleto}
+              Bienvenido, {user.nombreCompleto || user.email}
             </Navbar.Text>
             <Button variant="outline-light" onClick={handleLogout}>
               Cerrar sesión
