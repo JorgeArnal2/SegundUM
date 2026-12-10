@@ -30,6 +30,14 @@ function App() {
             }
           />
           <Route
+            path="/editar/:id"
+            element={
+              <ProtectedRoute rol="USUARIO">
+                <ProductFormPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
             path="/mis-productos"
             element={
               <ProtectedRoute rol="USUARIO">

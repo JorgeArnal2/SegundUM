@@ -212,6 +212,15 @@ const ProductDetailPage = () => {
           >
             {comprando ? "Procesando..." : "Solicitar compra"}
           </Button>
+        ) : esVendedor && !producto.vendido ? (
+          <Button
+            as={Link}
+            to={`/editar/${producto.id}`}
+            variant="outline-primary"
+            size="lg"
+          >
+            Editar producto
+          </Button>
         ) : !estaAutenticado && !producto.vendido ? (
           <Button as={Link} to="/login" variant="outline-primary">
             Inicia sesión para comprar
@@ -220,9 +229,7 @@ const ProductDetailPage = () => {
           <span className="text-muted small">
             {producto.vendido
               ? "Este producto ya está vendido."
-              : esVendedor
-                ? "Es tu propio producto."
-                : "Los administradores no pueden comprar."}
+              : "Los administradores no pueden comprar."}
           </span>
         )}
       </aside>
