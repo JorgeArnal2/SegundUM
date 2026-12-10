@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useParams, useNavigate, Link } from "react-router-dom";
 import { Badge, Button, Spinner, Alert, Container } from "react-bootstrap";
 import { ESTADOS_PRODUCTO } from "../utils/estados";
@@ -20,11 +20,26 @@ const ProductDetailPage = () => {
   const estaAutenticado = isAuthenticated ?? Boolean(user);
   const esAdmin = isAdmin ?? user?.rol === "ADMINISTRADOR";
 
+  const visualizacionRef = useRef(null);
+
   useEffect(() => {
     const cargarProducto = async () => {
       setLoading(true);
       setError(null);
       try {
+        if (visualizacionRef.current?.id !== id) {
+          visualizacionRef.current = {
+            id,
+            promise: fetch(`/api/productos/${id}/visualizaciones`, {
+              method: "POST",
+              headers: authToken
+                ? { Authorization: `Bearer ${authToken}` }
+                : {},
+            }).catch(() => {}),
+          };
+        }
+        await visualizacionRef.current.promise;
+
         const response = await fetch(`/api/productos/${id}`);
         if (!response.ok) {
           throw new Error(`Error ${response.status}`);
