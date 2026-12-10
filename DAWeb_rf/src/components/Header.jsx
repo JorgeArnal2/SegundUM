@@ -1,9 +1,7 @@
 import Button from "react-bootstrap/Button";
 import Container from "react-bootstrap/Container";
-import Form from "react-bootstrap/Form";
 import Nav from "react-bootstrap/Nav";
 import Navbar from "react-bootstrap/Navbar";
-import NavDropdown from "react-bootstrap/NavDropdown";
 import Offcanvas from "react-bootstrap/Offcanvas";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
@@ -28,34 +26,30 @@ const Header = () => {
         <Navbar.Brand as={Link} to={isAdmin ? "/admin" : "/"}>
           SegundUM
         </Navbar.Brand>
-        {isAuthenticated ? (
-          <>
-            <Navbar.Text className="me-2">
-              Bienvenido, {user.nombreCompleto || user.email}
-            </Navbar.Text>
-            <Button variant="outline-light" onClick={handleLogout}>
-              Cerrar sesión
-            </Button>
-          </>
-        ) : (
-          <Button variant="outline-light" as={Link} to="/login">
-            Login
-          </Button>
-        )}
-        <Navbar.Toggle aria-controls={`offcanvasNavbar-expand-md`} />
+
+        <Navbar.Toggle aria-controls="offcanvasNavbar-expand-md" />
+
         <Navbar.Offcanvas
-          id={`offcanvasNavbar-expand-md`}
-          aria-labelledby={`offcanvasNavbarLabel-expand-md`}
+          id="offcanvasNavbar-expand-md"
+          aria-labelledby="offcanvasNavbarLabel-expand-md"
           placement="end"
         >
           <Offcanvas.Header closeButton>
-            <Offcanvas.Title id={`offcanvasNavbarLabel-expand-md`}>
+            <Offcanvas.Title id="offcanvasNavbarLabel-expand-md">
               SegundUM
             </Offcanvas.Title>
           </Offcanvas.Header>
 
-          <Offcanvas.Body>
-            <Nav className="justify-content-end flex-grow-1 pe-3">
+          <Offcanvas.Body className="d-flex flex-column flex-md-row align-items-md-center">
+            {isAuthenticated && (
+              <>
+                <Navbar.Text className="mb-1 mb-md-0">
+                  Bienvenido, {user?.nombreCompleto || user?.email}
+                </Navbar.Text>
+              </>
+            )}
+
+            <Nav className="ms-md-auto align-items-md-center flex-grow-1 flex-md-grow-0">
               {!isAdmin && (
                 <Nav.Link as={Link} to="/">
                   Inicio
@@ -79,6 +73,18 @@ const Header = () => {
                 </Nav.Link>
               )}
             </Nav>
+
+            <div className="d-grid d-md-block mt-auto mt-md-0 ms-md-3">
+              {isAuthenticated ? (
+                <Button variant="dark" onClick={handleLogout}>
+                  Cerrar sesión
+                </Button>
+              ) : (
+                <Button variant="dark" as={Link} to="/login">
+                  Login
+                </Button>
+              )}
+            </div>
           </Offcanvas.Body>
         </Navbar.Offcanvas>
       </Container>

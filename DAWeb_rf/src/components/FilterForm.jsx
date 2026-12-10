@@ -1,17 +1,65 @@
 import { Container, Row, Col, Form, Button } from "react-bootstrap";
+import { ESTADOS_PRODUCTO } from "../utils/estados";
+import { useState, useEffect } from "react";
 
-function FilterForm() {
+function FilterForm({ onFilter }) {
+  const [descripcion, setDescripcion] = useState("");
+  const [categoria, setCategoria] = useState("");
+  const [estado, setEstado] = useState("");
+  const [precioMax, setPrecioMax] = useState("");
+  const [categorias, setCategorias] = useState([]);
+
+  useEffect(() => {
+    const cargarCategorias = async () => {
+      try {
+        const response = await fetch("/api/categorias");
+        if (!response.ok) {
+          throw new Error(`Error del servidor: ${response.status}`);
+        }
+        const data = await response.json();
+        const lista = Array.isArray(data)
+          ? data
+          : Object.values(data._embedded || {})[0] || [];
+        setCategorias(data);
+      } catch (err) {
+        console.error(err);
+      }
+    };
+
+    cargarCategorias();
+  }, []);
+
+  const handleSubmit = (e) => {
+    e.preventDefault(); // Evita que el navegador recargue la página
+    onFilter({ descripcion, categoria, estado, precioMax });
+  };
+
+  const handleReset = () => {
+    setDescripcion("");
+    setCategoria("");
+    setEstado("");
+    setPrecioMax("");
+    onFilter({}); // Avisamos al padre de que ya no hay filtros activos
+  };
+
   return (
     <Container fluid className="px-4 my-3">
-      <Form className="p-3 bg-light border rounded shadow-sm">
+      <Form
+        onSubmit={handleSubmit}
+        className="p-3 bg-light border rounded shadow-sm"
+      >
         <Row className="g-2 align-items-end">
           {/* Buscador */}
           <Col xs={12} md={6} lg={3}>
             <Form.Group controlId="formBasicSearch">
-              <Form.Label className="small fw-semibold mb-1">Buscar</Form.Label>
+              <Form.Label className="small fw-semibold mb-1">
+                Buscar descripción
+              </Form.Label>
               <Form.Control
                 type="text"
                 placeholder="Ej: iPhone, bicicleta..."
+                value={descripcion}
+                onChange={(e) => setDescripcion(e.target.value)}
               />
             </Form.Group>
           </Col>
@@ -22,13 +70,16 @@ function FilterForm() {
               <Form.Label className="small fw-semibold mb-1">
                 Categoría
               </Form.Label>
-              <Form.Select defaultValue="">
+              <Form.Select
+                value={categoria}
+                onChange={(e) => setCategoria(e.target.value)}
+              >
                 <option value="">Todas</option>
-                <option value="cat-informatica">Informática</option>
-                <option value="cat-moviles">Móviles</option>
-                <option value="cat-ciclismo">Ciclismo</option>
-                <option value="cat-hogar">Hogar</option>
-                <option value="cat-001">Miscelánea</option>
+                {categorias.map((cat) => (
+                  <option key={cat.id} value={cat.id}>
+                    {cat.nombre}
+                  </option>
+                ))}
               </Form.Select>
             </Form.Group>
           </Col>
@@ -37,15 +88,16 @@ function FilterForm() {
           <Col xs={12} sm={6} lg={2}>
             <Form.Group controlId="formBasicStatus">
               <Form.Label className="small fw-semibold mb-1">Estado</Form.Label>
-              <Form.Select defaultValue="">
+              <Form.Select
+                value={estado}
+                onChange={(e) => setEstado(e.target.value)}
+              >
                 <option value="">Todos</option>
-                <option value="NUEVO">Nuevo</option>
-                <option value="COMO_NUEVO">Como nuevo</option>
-                <option value="BUEN_ESTADO">Buen estado</option>
-                <option value="ACEPTABLE">Aceptable</option>
-                <option value="PARA_PIEZAS_O_REPARAR">
-                  Para piezas o reparar
-                </option>
+                {Object.entries(ESTADOS_PRODUCTO).map(([clave, info]) => (
+                  <option key={clave} value={clave}>
+                    {info.texto}
+                  </option>
+                ))}
               </Form.Select>
             </Form.Group>
           </Col>
@@ -61,6 +113,8 @@ function FilterForm() {
                 placeholder="Ej: 150"
                 min="0"
                 step="0.01"
+                value={precioMax}
+                onChange={(e) => setPrecioMax(e.target.value)}
               />
             </Form.Group>
           </Col>
@@ -70,7 +124,11 @@ function FilterForm() {
             <Button variant="primary" type="submit" className="flex-grow-1">
               Filtrar
             </Button>
-            <Button variant="outline-secondary" type="reset">
+            <Button
+              variant="outline-secondary"
+              type="reset"
+              onClick={handleReset}
+            >
               Limpiar
             </Button>
           </Col>
