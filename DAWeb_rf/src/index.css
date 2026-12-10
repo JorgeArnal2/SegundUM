@@ -1,0 +1,183 @@
+/* =========================================================
+   Paleta Coolors y variables globales (CSS3 + Bootstrap 5)
+   Paleta: #1D3557 | #457B9D | #2A9D8F | #F4F6F9 | #E63946
+   ========================================================= */
+:root {
+  --color-primary: #1d3557;
+  --color-primary-hover: #14263f;
+  --color-secondary: #457b9d;
+  --color-accent: #2a9d8f;
+  --color-accent-hover: #218276;
+  --color-danger: #e63946;
+  --color-danger-hover: #c92a37;
+  --color-bg: #f4f6f9;
+  --color-surface: #ffffff;
+  --color-text: #1e293b;
+  --color-text-muted: #64748b;
+  --color-border: #e2e8f0;
+
+  /* Sobreescritura nativa de variables de Bootstrap 5 */
+  --bs-primary: var(--color-primary);
+  --bs-primary-rgb: 29, 53, 87;
+  --bs-secondary: var(--color-secondary);
+  --bs-secondary-rgb: 69, 123, 157;
+  --bs-danger: var(--color-danger);
+  --bs-danger-rgb: 230, 57, 70;
+  --bs-body-bg: var(--color-bg);
+  --bs-body-color: var(--color-text);
+  --bs-body-font-family: "Inter", system-ui, -apple-system, sans-serif;
+  --bs-link-color: var(--color-secondary);
+  --bs-link-hover-color: var(--color-primary);
+}
+
+/* Base tipográfica y estructura */
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--bs-body-font-family);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.navbar-brand {
+  font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--color-primary);
+}
+
+/* Cabecera (Navbar) */
+.navbar.bg-primary {
+  box-shadow: 0 2px 10px rgba(29, 53, 87, 0.14);
+}
+
+.navbar .navbar-brand {
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 1.35rem;
+  letter-spacing: -0.02em;
+}
+
+.navbar .nav-link {
+  font-weight: 500;
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+.navbar .nav-link:hover {
+  opacity: 0.85;
+}
+
+/* Botones coherentes con la paleta */
+.btn {
+  font-weight: 500;
+  border-radius: 0.5rem;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.15s ease,
+    box-shadow 0.2s ease;
+}
+
+.btn-primary {
+  --bs-btn-bg: var(--color-primary);
+  --bs-btn-border-color: var(--color-primary);
+  --bs-btn-hover-bg: var(--color-primary-hover);
+  --bs-btn-hover-border-color: var(--color-primary-hover);
+  --bs-btn-active-bg: var(--color-primary-hover);
+  --bs-btn-active-border-color: var(--color-primary-hover);
+}
+
+.btn-danger {
+  --bs-btn-bg: var(--color-danger);
+  --bs-btn-border-color: var(--color-danger);
+  --bs-btn-hover-bg: var(--color-danger-hover);
+  --bs-btn-hover-border-color: var(--color-danger-hover);
+}
+
+/* Tarjetas: modelo de cajas + transición fluida en CSS3 */
+.card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+/* Efecto de elevación solo en tarjetas clicables del catálogo */
+.card[style*="pointer"]:hover,
+.card.product-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--color-secondary);
+  box-shadow: 0 10px 22px rgba(29, 53, 87, 0.12);
+}
+
+/* Contenedores de filtros y formularios */
+.form-control,
+.form-select {
+  border-color: var(--color-border);
+  border-radius: 0.5rem;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--color-secondary);
+  box-shadow: 0 0 0 0.2rem rgba(69, 123, 157, 0.2);
+}
+
+/* Tablas (Mis productos y Panel de gestión) */
+.table {
+  background-color: var(--color-surface);
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+
+.table thead th {
+  background-color: #eef2f6;
+  color: var(--color-primary);
+  font-weight: 600;
+  border-bottom: 2px solid var(--color-border);
+}
+
+/* Pestañas (Tabs) y Paginación */
+.nav-tabs .nav-link {
+  color: var(--color-text-muted);
+  font-weight: 500;
+}
+
+.nav-tabs .nav-link.active {
+  color: var(--color-primary);
+  font-weight: 600;
+  border-bottom: 2px solid var(--color-accent);
+}
+
+.page-item.active .page-link {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.page-link {
+  color: var(--color-primary);
+}
+
+/* Detalle de producto coherente con la paleta */
+.detail-info,
+.detail-compra {
+  border-color: var(--color-border);
+  border-radius: 0.75rem;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+}
+
+.detail-precio {
+  color: var(--color-primary);
+}

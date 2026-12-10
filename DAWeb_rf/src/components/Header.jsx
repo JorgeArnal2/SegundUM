@@ -5,12 +5,17 @@ import Navbar from "react-bootstrap/Navbar";
 import Offcanvas from "react-bootstrap/Offcanvas";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import { useState } from "react";
 
 const Header = () => {
   const { user, isAuthenticated, isAdmin, logout } = useAuth();
   const navigate = useNavigate();
+  const [menuAbierto, setMenuAbierto] = useState(false);
+
+  const cerrarMenu = () => setMenuAbierto(false);
 
   const handleLogout = async () => {
+    cerrarMenu();
     await logout();
     navigate("/", { replace: true });
   };
@@ -19,11 +24,17 @@ const Header = () => {
     <Navbar
       key="md"
       expand="md"
+      expanded={menuAbierto}
+      onToggle={(abierto) => setMenuAbierto(abierto)}
       className="bg-primary mb-3"
       data-bs-theme="dark"
     >
       <Container fluid>
-        <Navbar.Brand as={Link} to={isAdmin ? "/admin" : "/"}>
+        <Navbar.Brand
+          as={Link}
+          to={isAdmin ? "/admin" : "/"}
+          onClick={cerrarMenu}
+        >
           SegundUM
         </Navbar.Brand>
 
@@ -33,6 +44,7 @@ const Header = () => {
           id="offcanvasNavbar-expand-md"
           aria-labelledby="offcanvasNavbarLabel-expand-md"
           placement="end"
+          onHide={cerrarMenu}
         >
           <Offcanvas.Header closeButton>
             <Offcanvas.Title id="offcanvasNavbarLabel-expand-md">
@@ -51,24 +63,24 @@ const Header = () => {
 
             <Nav className="ms-md-auto align-items-md-center flex-grow-1 flex-md-grow-0">
               {!isAdmin && (
-                <Nav.Link as={Link} to="/">
+                <Nav.Link as={Link} to="/" onClick={cerrarMenu}>
                   Inicio
                 </Nav.Link>
               )}
 
               {isAuthenticated && !isAdmin && (
                 <>
-                  <Nav.Link as={Link} to="/publicar">
+                  <Nav.Link as={Link} to="/publicar" onClick={cerrarMenu}>
                     Publicar
                   </Nav.Link>
-                  <Nav.Link as={Link} to="/mis-productos">
+                  <Nav.Link as={Link} to="/mis-productos" onClick={cerrarMenu}>
                     Mis productos
                   </Nav.Link>
                 </>
               )}
 
               {isAuthenticated && isAdmin && (
-                <Nav.Link as={Link} to="/admin">
+                <Nav.Link as={Link} to="/admin" onClick={cerrarMenu}>
                   Panel de gestión
                 </Nav.Link>
               )}
@@ -76,11 +88,16 @@ const Header = () => {
 
             <div className="d-grid d-md-block mt-auto mt-md-0 ms-md-3">
               {isAuthenticated ? (
-                <Button variant="dark" onClick={handleLogout}>
+                <Button variant="danger" onClick={handleLogout}>
                   Cerrar sesión
                 </Button>
               ) : (
-                <Button variant="dark" as={Link} to="/login">
+                <Button
+                  variant="success"
+                  as={Link}
+                  to="/login"
+                  onClick={cerrarMenu}
+                >
                   Login
                 </Button>
               )}

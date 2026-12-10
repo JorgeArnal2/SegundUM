@@ -22,7 +22,7 @@ const ProductCard = ({ producto }) => {
   });
 
   return (
-    <Card className="h-100 shadow-sm">
+    <Card className="h-100 shadow-sm product-card">
       <Card.Body className="d-flex flex-column">
         <Link
           to={`/productos/${producto.id}`}
