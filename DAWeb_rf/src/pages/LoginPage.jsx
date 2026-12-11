@@ -1,10 +1,12 @@
 import { useState } from "react";
 import { Container, Form, Button, Alert } from "react-bootstrap";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 
 const LoginPage = () => {
-  const [email, setEmail] = useState("");
+  const location = useLocation();
+  const successMessage = location.state?.successMessage || "";
+  const [email, setEmail] = useState(location.state?.email || "");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
@@ -40,6 +42,7 @@ const LoginPage = () => {
       >
         <h2 className="mb-4">Iniciar sesión</h2>
 
+        {successMessage && <Alert variant="success">{successMessage}</Alert>}
         {error && <Alert variant="danger">{error}</Alert>}
 
         <Form.Group className="mb-3" controlId="formBasicEmail">
@@ -72,7 +75,12 @@ const LoginPage = () => {
         >
           {submitting ? "Entrando..." : "Login"}
         </Button>
-        <Button variant="secondary" type="button" className="me-2">
+        <Button
+          variant="secondary"
+          type="button"
+          className="me-2"
+          onClick={() => navigate("/registro")}
+        >
           Registrarse
         </Button>
       </Form>
