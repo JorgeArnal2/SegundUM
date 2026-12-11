@@ -39,7 +39,7 @@ function FilterForm({ onFilter }) {
     setCategoria("");
     setEstado("");
     setPrecioMax("");
-    onFilter({}); // Avisamos al padre de que ya no hay filtros activos
+    onFilter({});
   };
 
   return (
@@ -53,11 +53,11 @@ function FilterForm({ onFilter }) {
           <Col xs={12} md={6} lg={3}>
             <Form.Group controlId="formBasicSearch">
               <Form.Label className="small fw-semibold mb-1">
-                Buscar descripción
+                Buscar en descripción
               </Form.Label>
               <Form.Control
                 type="text"
-                placeholder="Ej: iPhone, bicicleta..."
+                placeholder="Ej: Perfecto para..."
                 value={descripcion}
                 onChange={(e) => setDescripcion(e.target.value)}
               />
@@ -84,7 +84,7 @@ function FilterForm({ onFilter }) {
             </Form.Group>
           </Col>
 
-          {/* Estado (alineado con los enums de tu backend) */}
+          {/* Estado */}
           <Col xs={12} sm={6} lg={2}>
             <Form.Group controlId="formBasicStatus">
               <Form.Label className="small fw-semibold mb-1">Estado</Form.Label>

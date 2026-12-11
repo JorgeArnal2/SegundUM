@@ -7,7 +7,6 @@ import { useAuth } from "../context/AuthContext";
 
 const PAGE_SIZE = 8;
 
-// Extrae el array venga como HATEOAS (_embedded.*), Page (content) o array directo
 const extraerLista = (data) => {
   if (Array.isArray(data)) return data;
   if (Array.isArray(data?.content)) return data.content;

@@ -62,7 +62,7 @@ const AdminPage = () => {
 
   const [compradorInput, setCompradorInput] = useState("");
   const [vendedorInput, setVendedorInput] = useState("");
-  const [busqueda, setBusqueda] = useState(null); // { idComprador, idVendedor }
+  const [busqueda, setBusqueda] = useState(null);
   const [compraventas, setCompraventas] = useState([]);
   const [pageCompraventas, setPageCompraventas] = useState(1);
   const [totalPagesCompraventas, setTotalPagesCompraventas] = useState(1);

@@ -5,7 +5,6 @@ const AuthContext = createContext(null);
 const STORAGE_KEY = "segundum_auth";
 
 export const AuthProvider = ({ children }) => {
-  // Recupera la sesión si se recarga la página (F5)
   const [session, setSession] = useState(() => {
     const saved = localStorage.getItem(STORAGE_KEY);
     return saved ? JSON.parse(saved) : null;
@@ -51,9 +50,7 @@ export const AuthProvider = ({ children }) => {
   };
 
   const isAdmin = session
-    ? session.user.roles.some(
-        (r) => r.toUpperCase() === "ADMINISTRADOR"
-      )
+    ? session.user.roles.some((r) => r.toUpperCase() === "ADMINISTRADOR")
     : false;
 
   return (

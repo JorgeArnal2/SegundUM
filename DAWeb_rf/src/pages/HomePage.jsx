@@ -18,7 +18,6 @@ function HomePage() {
       setError(null);
 
       try {
-        // 2. Construimos los query params solo con lo que tenga valor
         const params = new URLSearchParams({
           page: currentPage - 1,
           size: 8,
@@ -37,7 +36,6 @@ function HomePage() {
 
         const data = await response.json();
 
-        // 4. Desenvolver la respuesta HATEOAS
         const lista = data._embedded?.productoDtoList || [];
         const paginas = data.page?.totalPages || 1;
 
@@ -47,20 +45,18 @@ function HomePage() {
         setError("No se pudieron cargar productos.");
         console.error(err);
       } finally {
-        // Pase lo que pase (éxito o error), dejamos de mostrar el estado de carga
         setLoading(false);
       }
     };
 
     cargarProductos();
-  }, [currentPage, filtros]); // Se vuelve a ejecutar cada vez que cambia currentPage
+  }, [currentPage, filtros]);
 
   const handleFilter = (nuevosFiltros) => {
     setFiltros(nuevosFiltros);
     setCurrentPage(1);
   };
 
-  // 5. Renderizado según el estado actual
   if (loading) {
     return (
       <Container className="text-center my-5">
